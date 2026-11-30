@@ -4,11 +4,7 @@ import { formatDate, getLocalDateString } from "../transactionUtils";
 import { useCategories } from "@/features/categories/categoryContext";
 import { useTransactions } from "@/features/transactions/transactionContext";
 
-import type {
-  Currency,
-  Transaction,
-  TransactionType,
-} from "@/types/transaction";
+import type { Transaction, TransactionType } from "@/types/transaction";
 
 // shadcn imports
 import { Button } from "@/components/ui/button";
@@ -38,8 +34,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
-import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
-import { CalendarDays } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, CalendarDays } from "lucide-react";
 
 interface TransactionFormDialogProps {
   open: boolean;
@@ -47,10 +42,10 @@ interface TransactionFormDialogProps {
   transaction?: Transaction | null;
 }
 
-export function TransactionFormDialog({
+export default function TransactionFormDialog({
   open,
   onOpenChange,
-  transaction,
+  transaction, // to edit
 }: TransactionFormDialogProps) {
   const { categories } = useCategories();
   const { addTransaction, updateTransaction } = useTransactions();
@@ -118,7 +113,7 @@ export function TransactionFormDialog({
     const payload = {
       title: title.trim(),
       amount: parsedAmount,
-      currency: "IRT" as Currency,
+      currency: "IRT" as const,
       type,
       categoryId,
       date: getLocalDateString(date),
@@ -144,7 +139,7 @@ export function TransactionFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+      <DialogContent className="max-h-[80vh] overflow-y-auto sm:max-w-md">
         <DialogHeader>
           <DialogTitle>
             {transaction ? "ویرایش تراکنش" : "تراکنش جدید"}

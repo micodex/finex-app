@@ -1,12 +1,10 @@
 export type TransactionType = "income" | "expense";
 
-export type Currency = "IRT" | "IRR";
-
 export interface Transaction {
   id: string;
   title: string;
   amount: number;
-  currency: Currency;
+  currency: "IRT";
   type: TransactionType;
   categoryId: string | null;
   description: string;

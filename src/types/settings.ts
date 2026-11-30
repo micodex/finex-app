@@ -1,9 +1,7 @@
-import type { Currency } from "./transaction";
-
 export type ThemeMode = "light" | "dark" | "system";
 
 export interface AppSettings {
-  currency: Currency;
+  currency: "IRT";
   usePersianDigits: boolean;
   theme: ThemeMode;
 }

@@ -61,11 +61,11 @@ export function TransactionsTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border">
+    <div className="overflow-hidden rounded-xl border-2">
       <div className="overflow-x-auto">
-        <Table>
+        <Table className="bg-background">
           <TableHeader>
-            <TableRow>
+            <TableRow className="bg-accent">
               <TableHead className="font-semibold min-w-44">عنوان</TableHead>
               <TableHead className="font-semibold min-w-32">
                 دسته‌بندی
@@ -126,8 +126,8 @@ export function TransactionsTable({
                           : "font-semibold"
                       }
                     >
-                      {isIncome ? "+" : "−"}
                       {transaction.amount}
+                      {isIncome ? "+" : "−"}
                     </div>
                     <span className="text-xs text-muted-foreground">
                       {transaction.currency === "IRT" ? "تومان" : "ریال"}

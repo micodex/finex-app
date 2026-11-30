@@ -30,7 +30,7 @@ import { useCategories } from "@/features/categories/categoryContext";
 import { useTransactions } from "@/features/transactions/transactionContext";
 
 // components
-import { TransactionFormDialog } from "@/features/transactions/components/TransactionFormDialog";
+import TransactionFormDialog from "@/features/transactions/components/TransactionFormDialog";
 import { TransactionsTable } from "@/features/transactions/components/TransactionsTable";
 
 // utils
@@ -232,7 +232,7 @@ function TransactionsPage() {
               </Button>
               <Button onClick={addSampleTransactions} variant={"secondary"}>
                 <ListPlus className="size-4" />
-                اضافه کردن نمونه تراکنش
+                ثبت نمونه تراکنش
               </Button>
             </CardFooter>
           </Card>

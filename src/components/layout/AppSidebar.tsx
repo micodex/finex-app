@@ -42,7 +42,7 @@ export default function AppSidebar() {
             <SidebarMenuButton tooltip="فینکس" className="text-primary">
               <HandCoins className="size-8 shrink-0" />
 
-              <span className=" font-semibold"></span>
+              <span className="font-semibold"></span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -57,8 +57,10 @@ export default function AppSidebar() {
                     render={<NavLink to={item.url} />}
                     isActive={pathname == item.url}
                     tooltip={item.title}
+                    variant={"primary"}
+                    size={"default"}
                   >
-                    <item.icon className="size-4 shrink-0" />
+                    <item.icon className="size-8 shrink-0" />
                     <span>{item.title}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -70,7 +72,7 @@ export default function AppSidebar() {
 
       <SidebarFooter>
         <div
-          className="border-t border-sidebar-border p-4 text-[11px] leading-relaxed
+          className="border-t border-sidebar-border p-4 text-[8px] leading-relaxed
           text-sidebar-foreground/50 group-data-[collapsible=icon]:hidden"
         >
           تمام اطلاعات شما به‌صورت محلی در این مرورگر ذخیره می‌شود.

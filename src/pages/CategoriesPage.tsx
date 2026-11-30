@@ -1,11 +1,11 @@
-import { useMemo, useState, type SubmitEvent } from "react";
+import { useMemo, useState } from "react";
 
 // contexts
 import { useCategories } from "@/features/categories/categoryContext";
 import { useTransactions } from "@/features/transactions/transactionContext";
 
 // type imports
-import type { Category, CategoryType } from "@/types/category";
+import type { Category } from "@/types/category";
 import type { CategoryFilter } from "@/features/categories/categoryConstant";
 
 // lucide icon imports
@@ -21,19 +21,8 @@ import {
 
 // shadcn components imports
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Field, FieldError, FieldGroup } from "@/components/ui/field";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -50,12 +39,11 @@ import {
 import {
   CATEGORY_ICONS,
   FILTER_OPTIONS,
-  ICON_OPTIONS,
 } from "@/features/categories/categoryConstant";
+import CategoryFormDialog from "@/features/categories/components/CategoryFormDialog";
 
-function Categories() {
-  const { categories, addCategory, updateCategory, deleteCategory } =
-    useCategories();
+export default function CategoriesPage() {
+  const { categories, deleteCategory } = useCategories();
   const { transactions } = useTransactions();
 
   const [filter, setFilter] = useState<CategoryFilter>("all");
@@ -64,13 +52,6 @@ function Categories() {
   const [categoryToDelete, setCategoryToDelete] = useState<Category | null>(
     null,
   );
-
-  const [name, setName] = useState("");
-  const [type, setType] = useState<CategoryType>("expense");
-  const [icon, setIcon] = useState("Tag");
-  const [nameError, setNameError] = useState("");
-
-  const SelectedIconComponent = CATEGORY_ICONS[icon] ?? Tag;
 
   const filteredCategories = useMemo(() => {
     if (filter === "all") return categories;
@@ -92,59 +73,9 @@ function Categories() {
       ).length
     : 0;
 
-  function openCreateDialog() {
+  function handleCreate() {
     setEditingCategory(null);
-    setName("");
-    setType("expense");
-    setIcon("Tag");
-    setNameError("");
     setIsFormOpen(true);
-  }
-
-  function openEditDialog(category: Category) {
-    setEditingCategory(category);
-    setName(category.name);
-    setType(category.type);
-    setIcon(category.icon);
-    setNameError("");
-    setIsFormOpen(true);
-  }
-
-  function handleSave(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const trimmedName = name.trim();
-
-    if (!trimmedName) {
-      setNameError("نام دسته‌بندی را وارد کنید.");
-      return;
-    }
-
-    const duplicate = categories.some(
-      (category) =>
-        category.name.trim().toLocaleLowerCase() ===
-          trimmedName.toLocaleLowerCase() &&
-        category.id !== editingCategory?.id,
-    );
-
-    if (duplicate) {
-      setNameError("دسته‌بندی دیگری با این نام وجود دارد.");
-      return;
-    }
-
-    const values = {
-      name: trimmedName,
-      type,
-      icon,
-    };
-
-    if (editingCategory) {
-      updateCategory(editingCategory.id, values);
-    } else {
-      addCategory(values);
-    }
-
-    setIsFormOpen(false);
   }
 
   function handleDelete() {
@@ -152,6 +83,11 @@ function Categories() {
 
     deleteCategory(categoryToDelete.id);
     setCategoryToDelete(null);
+  }
+
+  function handleEdit(category: Category) {
+    setEditingCategory(category);
+    setIsFormOpen(true);
   }
 
   return (
@@ -165,7 +101,7 @@ function Categories() {
           </p>
         </div>
 
-        <Button onClick={openCreateDialog}>
+        <Button onClick={handleCreate}>
           <Plus data-icon="inline-start" />
           دسته‌بندی جدید
         </Button>
@@ -245,7 +181,7 @@ function Categories() {
                 جدید ایجاد کنید.
               </p>
             </div>
-            <Button onClick={openCreateDialog}>
+            <Button onClick={() => setIsFormOpen(true)}>
               <Plus data-icon="inline-start" />
               افزودن دسته‌بندی
             </Button>
@@ -292,7 +228,7 @@ function Categories() {
                     type="button"
                     size="sm"
                     variant="outline"
-                    onClick={() => openEditDialog(category)}
+                    onClick={() => handleEdit(category)}
                     aria-label={`ویرایش ${category.name}`}
                   >
                     <Pencil data-icon="inline-start" />
@@ -316,96 +252,11 @@ function Categories() {
         </div>
       )}
 
-      {/* open or edit dialog */}
-      <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent className="max-w-sm">
-          <DialogHeader>
-            <DialogTitle className="font-bold">
-              {editingCategory ? "ویرایش دسته‌بندی" : "ایجاد دسته‌بندی"}
-            </DialogTitle>
-            <DialogDescription>
-              نام، نوع و آیکون دسته‌بندی را مشخص کنید.
-            </DialogDescription>
-          </DialogHeader>
-
-          <form onSubmit={handleSave}>
-            <FieldGroup>
-              <Field>
-                <Label htmlFor="category-name">نام دسته‌بندی</Label>
-                <div className="flex gap-2 items-center">
-                  <SelectedIconComponent className="size-5" />
-                  <Input
-                    id="category-name"
-                    value={name}
-                    onChange={(event) => {
-                      setName(event.target.value);
-                      if (nameError) setNameError("");
-                    }}
-                    placeholder="مثلاً خرید روزانه"
-                    aria-invalid={!!nameError} // !! turn to bolean
-                    autoFocus
-                  />
-                </div>
-                <FieldError>{nameError && <span>{nameError}</span>}</FieldError>
-              </Field>
-              <Field>
-                <Label>نوع دسته‌بندی</Label>
-                <div className="grid grid-cols-2 gap-2 p-1 rounded-full bg-muted/80">
-                  <Button
-                    type="button"
-                    onClick={() => setType("expense")}
-                    variant={type === "expense" ? "white" : "ghost"}
-                    className={`rounded-full ${type === "expense" ? "" : "text-muted-foreground"}`}
-                  >
-                    هزینه
-                  </Button>
-                  <Button
-                    type="button"
-                    onClick={() => setType("income")}
-                    variant={type === "income" ? "white" : "ghost"}
-                    className={`rounded-full ${type === "income" ? "" : "text-muted-foreground"}`}
-                  >
-                    درآمد
-                  </Button>
-                </div>
-              </Field>
-              <Field>
-                <Label>آیکون</Label>
-                <div className="grid grid-cols-8 gap-4 items-center my-2">
-                  {ICON_OPTIONS.map((item) => {
-                    const Icon = CATEGORY_ICONS[item.value] ?? Tag;
-
-                    return (
-                      <Button
-                        type="button"
-                        onClick={() => setIcon(item.value)}
-                        size={"icon-lg"}
-                        variant={icon === item.value ? "default" : "secondary"}
-                        className="rounded-full"
-                      >
-                        <Icon className="size-4" />
-                      </Button>
-                    );
-                  })}
-                </div>
-              </Field>
-            </FieldGroup>
-
-            <DialogFooter>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setIsFormOpen(false)}
-              >
-                انصراف
-              </Button>
-              <Button type="submit">
-                {editingCategory ? "ذخیره تغییرات" : "ایجاد دسته‌بندی"}
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
+      <CategoryFormDialog
+        isOpen={isFormOpen}
+        onOpenChange={setIsFormOpen}
+        category={editingCategory}
+      />
 
       {/* delete dialog */}
       <AlertDialog
@@ -455,5 +306,3 @@ function Categories() {
     </section>
   );
 }
-
-export default Categories;
