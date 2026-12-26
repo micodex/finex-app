@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { CategoryProvider } from "@/features/categories/categoryContext";
 import { TransactionProvider } from "@/features/transactions/transactionContext";
+import { ThemeProvider } from "./contexts/ThemeContext";
 
 interface AppProvidersProps {
   children: ReactNode;
@@ -9,8 +10,10 @@ interface AppProvidersProps {
 
 export function AppProviders({ children }: AppProvidersProps) {
   return (
-    <TransactionProvider>
-      <CategoryProvider>{children}</CategoryProvider>
-    </TransactionProvider>
+    <ThemeProvider>
+      <TransactionProvider>
+        <CategoryProvider>{children}</CategoryProvider>
+      </TransactionProvider>
+    </ThemeProvider>
   );
 }

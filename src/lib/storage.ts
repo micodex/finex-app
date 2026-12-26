@@ -3,4 +3,5 @@ export const STORAGE_KEYS = {
   categories: "finex-app:categories",
   settings: "finex-app:settings",
   sidebar: "finex-app:sidebar",
+  theme: "finex-app:theme",
 } as const;
