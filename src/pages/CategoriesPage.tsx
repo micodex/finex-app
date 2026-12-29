@@ -209,11 +209,7 @@ export default function CategoriesPage() {
                       </CardTitle>
                       <Badge
                         variant={
-                          category.type === "income"
-                            ? "default"
-                            : category.type === "expense"
-                              ? "outline"
-                              : "default"
+                          category.type === "income" ? "success" : "outline"
                         }
                       >
                         {isIncome ? <ArrowUpRight /> : <ArrowDownLeft />}
@@ -265,7 +261,7 @@ export default function CategoriesPage() {
           if (!open) setCategoryToDelete(null);
         }}
       >
-        <AlertDialogContent size="sm">
+        <AlertDialogContent size="default">
           <AlertDialogHeader>
             <AlertDialogMedia>
               <Trash2 />
@@ -280,13 +276,13 @@ export default function CategoriesPage() {
                   <span className="font-semibold">
                     « {categoryToDelete.name} »
                   </span>{" "}
-                  مطمئن هستید؟{" "}
+                  مطمئن هستید؟ <br></br>
                   {affectedTransactionCount > 0 ? (
-                    <span>
+                    <p className="mt-1">
                       {affectedTransactionCount} تراکنش مرتبط به{" "}
                       <span className="font-semibold">« بدون دسته‌بندی »</span>{" "}
                       منتقل می‌شود. خود تراکنش‌ها حذف نخواهند شد.
-                    </span>
+                    </p>
                   ) : (
                     <p> این دسته‌بندی تراکنش مرتبطی ندارد.</p>
                   )}

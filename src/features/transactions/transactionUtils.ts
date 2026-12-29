@@ -1,6 +1,6 @@
 // formatting and reusable helpers
-export function formatAmount(amount: number, currency: "IRT" | "IRR") {
-  return `${amount.toLocaleString("fa-ir")} ${currency === "IRT" ? "تومان" : "ریال"}`;
+export function formatAmount(amount: number): string {
+  return `${amount.toLocaleString("fa-ir")}`;
 }
 
 // Date object -> format -> YY-MM-DD

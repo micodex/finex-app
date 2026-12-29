@@ -127,11 +127,11 @@ export default function CategoryFormDialog({
             </Field>
             <Field>
               <Label>نوع دسته‌بندی</Label>
-              <div className="grid grid-cols-2 gap-2 p-0.5 border rounded-full bg-muted/80">
+              <div className="grid grid-cols-2 gap-2 p-1 border rounded-full bg-muted/80">
                 <Button
                   type="button"
                   onClick={() => setType("expense")}
-                  variant={type === "expense" ? "white" : "ghost"}
+                  variant={type === "expense" ? "mist" : "ghost"}
                   className={`rounded-full ${type === "expense" ? "" : "text-muted-foreground"}`}
                 >
                   هزینه
@@ -139,7 +139,7 @@ export default function CategoryFormDialog({
                 <Button
                   type="button"
                   onClick={() => setType("income")}
-                  variant={type === "income" ? "white" : "ghost"}
+                  variant={type === "income" ? "mist" : "ghost"}
                   className={`rounded-full ${type === "income" ? "" : "text-muted-foreground"}`}
                 >
                   درآمد
@@ -154,6 +154,7 @@ export default function CategoryFormDialog({
 
                   return (
                     <Button
+                      key={item.label}
                       type="button"
                       onClick={() => setIcon(item.value)}
                       size={"icon-lg"}

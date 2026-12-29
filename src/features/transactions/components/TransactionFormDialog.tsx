@@ -155,7 +155,7 @@ export default function TransactionFormDialog({
                 <Button
                   className={`rounded-full ${type === "expense" ? "" : "text-muted-foreground"}`}
                   type="button"
-                  variant={type === "expense" ? "white" : "ghost"}
+                  variant={type === "expense" ? "mist" : "ghost"}
                   onClick={() => setType("expense")}
                 >
                   <ArrowDownLeft />
@@ -164,7 +164,7 @@ export default function TransactionFormDialog({
                 <Button
                   className={`rounded-full ${type === "income" ? "" : "text-muted-foreground"}`}
                   type="button"
-                  variant={type === "income" ? "white" : "ghost"}
+                  variant={type === "income" ? "mist" : "ghost"}
                   onClick={() => setType("income")}
                 >
                   <ArrowUpRight />

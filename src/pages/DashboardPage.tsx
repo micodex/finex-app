@@ -15,8 +15,6 @@ import {
 // shadcn
 import {
   Card,
-  CardAction,
-  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
@@ -36,7 +34,6 @@ import {
   getExpenseByCategory,
   getMonthlyIncomeExpenseSeries,
   getPersianMonthName,
-  formatToman,
 } from "@/features/dashboard/dashboardUtils";
 
 // charts
@@ -45,6 +42,9 @@ import { MonthlyIncomeExpenseChart } from "@/features/dashboard/components/Month
 
 import RecentTransactionsTable from "@/features/dashboard/components/RecentTransactionsTable";
 import { SAMPLE_TRANSACTIONS } from "@/features/transactions/transactionConstant";
+import { formatAmount } from "@/features/transactions/transactionUtils";
+import { Link } from "react-router-dom";
+import DashboardSummaryCard from "@/features/dashboard/components/DashboardSummaryCard";
 
 export default function DashboardPage() {
   const { transactions, addTransaction } = useTransactions();
@@ -116,86 +116,29 @@ export default function DashboardPage() {
 
       {/* Summary cards */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {/* Current month expenses */}
-        <Card className="relative overflow-hidden ring-red-600/10">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-10 -left-10 size-32 rounded-full bg-red-500/10 blur-3xl"
-          />
+        <DashboardSummaryCard
+          title="مجموع هزینه"
+          description={`هزینه‌های ${currentMonthName} ماه`}
+          amount={formatAmount(currentMonthSummary.totalExpense)}
+          icon={TrendingDown}
+          color="red"
+        />
 
-          <CardHeader className="relative z-2">
-            <CardAction>
-              <div className="flex size-10 items-center justify-center rounded-full bg-red-500/10 text-red-600">
-                <TrendingDown className="size-5" />
-              </div>
-            </CardAction>
+        <DashboardSummaryCard
+          title="مجموع درآمد"
+          description={`درآمدهای ${currentMonthName} ماه`}
+          amount={formatAmount(currentMonthSummary.totalIncome)}
+          icon={TrendingUp}
+          color="green"
+        />
 
-            <CardTitle>مجموع هزینه</CardTitle>
-            <CardDescription>هزینه‌های {currentMonthName} ماه</CardDescription>
-          </CardHeader>
-
-          <CardContent className="relative z-2">
-            <p className="text-xl font-bold tabular-nums text-red-600">
-              {formatToman(currentMonthSummary.totalExpense)}
-            </p>
-          </CardContent>
-        </Card>
-
-        {/* Current month income */}
-        <Card className="relative overflow-hidden ring-green-500/10">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-10 -left-10 size-32 rounded-full bg-green-500/10 blur-3xl"
-          />
-
-          <CardHeader className="relative z-2">
-            <CardAction>
-              <div className="flex size-10 items-center justify-center rounded-full bg-green-500/10 text-green-600">
-                <TrendingUp className="size-5" />
-              </div>
-            </CardAction>
-
-            <CardTitle>مجموع درآمد</CardTitle>
-            <CardDescription>درآمدهای {currentMonthName} ماه</CardDescription>
-          </CardHeader>
-
-          <CardContent className="relative z-2">
-            <p className="text-xl font-bold tabular-nums text-green-600">
-              {formatToman(currentMonthSummary.totalIncome)}
-            </p>
-          </CardContent>
-        </Card>
-
-        {/* All-time balance */}
-        <Card className="relative overflow-hidden ring-primary/10">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-10 -left-10 size-32 rounded-full bg-primary/20 blur-3xl"
-          />
-
-          <CardHeader className="relative z-2">
-            <CardAction>
-              <div className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <WalletMinimal className="size-5" />
-              </div>
-            </CardAction>
-
-            <CardTitle>موجودی کل</CardTitle>
-            <CardDescription>خالص درآمد و هزینه کل</CardDescription>
-          </CardHeader>
-
-          <CardContent className="relative z-2">
-            <p
-              className={`text-xl font-bold tabular-nums ${
-                allTimeSummary.netBalance < 0
-                  ? "text-destructive"
-                  : "text-foreground"
-              }`}
-            >
-              {formatToman(allTimeSummary.netBalance)}
-            </p>
-          </CardContent>
-        </Card>
+        <DashboardSummaryCard
+          title="موجودی کل"
+          description="خالص درآمد و هزینه کل"
+          amount={formatAmount(allTimeSummary.netBalance)}
+          icon={WalletMinimal}
+          color="gray"
+        />
       </div>
 
       {/* Charts */}
@@ -210,12 +153,17 @@ export default function DashboardPage() {
       </div>
 
       {/* Recent transactions */}
-      <section className="space-y-3">
-        <div>
-          <h2 className="text-lg font-semibold">آخرین تراکنش‌ها</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            تراکنش‌های ویرایش شده
-          </p>
+      <section className="space-y-6">
+        <div className="flex justify-between items-center">
+          <div>
+            <h2 className="text-lg font-semibold">آخرین تراکنش‌ها</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              تراکنش‌های ویرایش شده
+            </p>
+          </div>
+          <Link to="/transactions" className="text-sm hover:text-primary">
+            همه تراکنش‌ها
+          </Link>
         </div>
 
         {recentTransactions.length === 0 ? (
@@ -247,7 +195,7 @@ export default function DashboardPage() {
             </CardFooter>
           </Card>
         ) : (
-          <Card className="overflow-hidden py-0 shadow-[0_0_40px_8px] shadow-gray-200 dark:shadow-none overflow-x-auto">
+          <Card className="overflow-hidden py-0 overflow-x-auto">
             <RecentTransactionsTable
               transactions={recentTransactions}
               categories={categories}

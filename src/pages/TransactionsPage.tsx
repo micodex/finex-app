@@ -1,7 +1,14 @@
 import { useMemo, useState } from "react";
 
 // icon imports
-import { ListFilter, ListPlus, PiggyBank, Plus, Search } from "lucide-react";
+import {
+  ListFilter,
+  PiggyBank,
+  ListPlus,
+  Trash2,
+  Search,
+  Plus,
+} from "lucide-react";
 
 // shadcn imports
 import {
@@ -12,6 +19,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
+  AlertDialogMedia,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
@@ -237,12 +245,14 @@ function TransactionsPage() {
             </CardFooter>
           </Card>
         ) : (
-          <TransactionsTable
-            transactions={filteredTransactions}
-            categories={categories}
-            onEdit={handleEdit}
-            onDelete={setTransactionToDelete}
-          />
+          <Card className="py-0 rounded-xl">
+            <TransactionsTable
+              transactions={filteredTransactions}
+              categories={categories}
+              onEdit={handleEdit}
+              onDelete={setTransactionToDelete}
+            />
+          </Card>
         )}
 
         {(search || filter !== "all") && (
@@ -268,24 +278,23 @@ function TransactionsPage() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
+            <AlertDialogMedia>
+              <Trash2 />
+            </AlertDialogMedia>
             <AlertDialogTitle>حذف تراکنش</AlertDialogTitle>
             <AlertDialogDescription>
               آیا از حذف این تراکنش مطمئن هستید؟ این عملیات قابل بازگشت نیست.
+              {transactionToDelete && (
+                <div className="rounded-lg border bg-muted/40 p-3 mt-2">
+                  <p className="font-medium">{transactionToDelete.title}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    مبلغ: {formatAmount(transactionToDelete.amount)}{" "}
+                    {transactionToDelete.currency}
+                  </p>
+                </div>
+              )}
             </AlertDialogDescription>
           </AlertDialogHeader>
-
-          {transactionToDelete && (
-            <div className="rounded-lg border bg-muted/40 p-3">
-              <p className="font-medium">{transactionToDelete.title}</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                مبلغ:{" "}
-                {formatAmount(
-                  transactionToDelete.amount,
-                  transactionToDelete.currency,
-                )}
-              </p>
-            </div>
-          )}
 
           <AlertDialogFooter>
             <AlertDialogCancel>انصراف</AlertDialogCancel>

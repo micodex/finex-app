@@ -12,7 +12,6 @@ import { Badge } from "@/components/ui/badge";
 
 import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
 
-import { formatToman } from "../dashboardUtils";
 import { formatDate } from "@/features/transactions/transactionUtils";
 
 import type { Transaction } from "@/types/transaction";
@@ -34,7 +33,7 @@ export default function RecentTransactionsTable({
   return (
     <Table className="min-w-[680px]">
       <TableHeader>
-        <TableRow className="bg-secondary hover:bg-secondary">
+        <TableRow className="bg-accent hover:bg-secondary *:font-semibold">
           <TableHead>عنوان</TableHead>
           <TableHead>تاریخ</TableHead>
           <TableHead>نوع</TableHead>
@@ -63,7 +62,7 @@ export default function RecentTransactionsTable({
 
               <TableCell>
                 <Badge
-                  variant={isIncome ? "default" : "outline"}
+                  variant={isIncome ? "success" : "outline"}
                   className="whitespace-nowrap"
                 >
                   {isIncome ? (
@@ -78,10 +77,17 @@ export default function RecentTransactionsTable({
               <TableCell>{categoryName ?? "بدون دسته‌بندی"}</TableCell>
 
               <TableCell className="text-end font-medium tabular-nums">
-                <span
-                  className={isIncome ? "text-green-600" : "text-foreground"}
+                <div
+                  className={
+                    isIncome
+                      ? "font-semibold text-emerald-600 dark:text-emerald-400"
+                      : "font-semibold"
+                  }
                 >
-                  {formatToman(transaction.amount)}
+                  {transaction.amount}
+                </div>
+                <span className="text-xs text-muted-foreground">
+                  {transaction.currency === "IRT" ? "تومان" : "ریال"}
                 </span>
               </TableCell>
             </TableRow>

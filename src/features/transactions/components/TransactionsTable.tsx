@@ -61,118 +61,107 @@ export function TransactionsTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border-2">
-      <div className="overflow-x-auto">
-        <Table className="bg-background">
-          <TableHeader>
-            <TableRow className="bg-accent">
-              <TableHead className="font-semibold min-w-44">عنوان</TableHead>
-              <TableHead className="font-semibold min-w-32">
-                دسته‌بندی
-              </TableHead>
-              <TableHead className="font-semibold min-w-28">تاریخ</TableHead>
-              <TableHead className="font-semibold min-w-24">نوع</TableHead>
-              <TableHead className="font-semibold min-w-36 text-end">
-                مبلغ
-              </TableHead>
-              <TableHead className="font-bold w-24 text-end">عملیات</TableHead>
-            </TableRow>
-          </TableHeader>
+    <Table>
+      <TableHeader>
+        <TableRow className="bg-accent *:font-semibold">
+          <TableHead className="min-w-44">عنوان</TableHead>
+          <TableHead className="min-w-32">دسته‌بندی</TableHead>
+          <TableHead className="min-w-28">تاریخ</TableHead>
+          <TableHead className="min-w-24">نوع</TableHead>
+          <TableHead className="min-w-36 text-end">مبلغ</TableHead>
+          <TableHead className="font-bold w-24 text-end">عملیات</TableHead>
+        </TableRow>
+      </TableHeader>
 
-          <TableBody>
-            {transactions.map((transaction) => {
-              const isIncome = transaction.type === "income";
+      <TableBody>
+        {transactions.map((transaction) => {
+          const isIncome = transaction.type === "income";
 
-              return (
-                <TableRow key={transaction.id}>
-                  <TableCell className="font-medium">
-                    <div className="flex flex-col gap-1">
-                      <span>{transaction.title}</span>
-                      {transaction.description && (
-                        <span className="max-w-56 truncate text-xs font-normal text-muted-foreground">
-                          {transaction.description}
-                        </span>
-                      )}
-                    </div>
-                  </TableCell>
-
-                  <TableCell>
-                    {transaction.categoryId
-                      ? (categoryNameById.get(transaction.categoryId) ??
-                        "دسته حذف شده")
-                      : "بدون دسته‌بندی"}
-                  </TableCell>
-
-                  <TableCell className="whitespace-nowrap">
-                    {formatDate(new Date(transaction.date))}
-                  </TableCell>
-
-                  <TableCell>
-                    <Badge variant={isIncome ? "default" : "outline"}>
-                      {isIncome ? (
-                        <ArrowDownLeft className="size-3.5" />
-                      ) : (
-                        <ArrowUpRight className="size-3.5" />
-                      )}
-                      {isIncome ? "درآمد" : "هزینه"}
-                    </Badge>
-                  </TableCell>
-
-                  <TableCell className="text-end">
-                    <div
-                      className={
-                        isIncome
-                          ? "font-semibold text-emerald-600 dark:text-emerald-400"
-                          : "font-semibold"
-                      }
-                    >
-                      {transaction.amount}
-                      {isIncome ? "+" : "−"}
-                    </div>
-                    <span className="text-xs text-muted-foreground">
-                      {transaction.currency === "IRT" ? "تومان" : "ریال"}
+          return (
+            <TableRow key={transaction.id}>
+              <TableCell className="font-medium">
+                <div className="flex flex-col gap-1">
+                  <span>{transaction.title}</span>
+                  {transaction.description && (
+                    <span className="max-w-56 truncate text-xs font-normal text-muted-foreground">
+                      {transaction.description}
                     </span>
-                  </TableCell>
-                  <TableCell className="text-end">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger
-                        render={
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="size-8"
-                          >
-                            <MoreHorizontalIcon />
-                            <span className="sr-only">Open menu</span>
-                          </Button>
-                        }
-                      />
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem
-                          onClick={() => onEdit(transaction)}
-                          aria-label={`ویرایش ${transaction.title}`}
-                        >
-                          <Pencil className="size-4" />
-                          ویرایش
-                        </DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem
-                          onClick={() => onDelete(transaction)}
-                          aria-label={`حذف ${transaction.title}`}
-                          variant="destructive"
-                        >
-                          <Trash2 className="size-4" />
-                          حذف
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
-      </div>
-    </div>
+                  )}
+                </div>
+              </TableCell>
+
+              <TableCell>
+                {/* TODO: add badge for the categories */}
+                {transaction.categoryId
+                  ? (categoryNameById.get(transaction.categoryId) ??
+                    "دسته حذف شده")
+                  : "بدون دسته‌بندی"}
+              </TableCell>
+
+              <TableCell className="whitespace-nowrap">
+                {formatDate(new Date(transaction.date))}
+              </TableCell>
+
+              <TableCell>
+                <Badge variant={isIncome ? "success" : "outline"}>
+                  {isIncome ? (
+                    <ArrowDownLeft className="size-3.5" />
+                  ) : (
+                    <ArrowUpRight className="size-3.5" />
+                  )}
+                  {isIncome ? "درآمد" : "هزینه"}
+                </Badge>
+              </TableCell>
+
+              <TableCell className="text-end">
+                <div
+                  className={
+                    isIncome
+                      ? "font-semibold text-emerald-600 dark:text-emerald-400"
+                      : "font-semibold"
+                  }
+                >
+                  {transaction.amount}
+                  {isIncome ? "+" : "−"}
+                </div>
+                <span className="text-xs text-muted-foreground">
+                  {transaction.currency === "IRT" ? "تومان" : "ریال"}
+                </span>
+              </TableCell>
+              <TableCell className="text-end">
+                <DropdownMenu>
+                  <DropdownMenuTrigger
+                    render={
+                      <Button variant="ghost" size="icon" className="size-8">
+                        <MoreHorizontalIcon />
+                        <span className="sr-only">Open menu</span>
+                      </Button>
+                    }
+                  />
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem
+                      onClick={() => onEdit(transaction)}
+                      aria-label={`ویرایش ${transaction.title}`}
+                    >
+                      <Pencil className="size-4" />
+                      ویرایش
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      onClick={() => onDelete(transaction)}
+                      aria-label={`حذف ${transaction.title}`}
+                      variant="destructive"
+                    >
+                      <Trash2 className="size-4" />
+                      حذف
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </TableCell>
+            </TableRow>
+          );
+        })}
+      </TableBody>
+    </Table>
   );
 }

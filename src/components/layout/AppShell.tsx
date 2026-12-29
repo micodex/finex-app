@@ -18,7 +18,7 @@ export default function AppShell() {
       <SidebarInset>
         <Navbar />
 
-        <main className="min-w-0 flex-1 bg-secondary/60">
+        <main className="min-w-0 flex-1 bg-background">
           <div className="mx-auto w-full max-w-300 p-4 md:p-6 xl:p-8">
             <Suspense
               fallback={

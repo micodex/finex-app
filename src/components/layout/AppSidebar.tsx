@@ -39,7 +39,10 @@ export default function AppSidebar() {
       <SidebarHeader className="h-14 place-content-center border-b">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="فینکس" className="text-primary">
+            <SidebarMenuButton
+              tooltip="فینکس"
+              className="text-primary dark:text-primary-foreground"
+            >
               <HandCoins className="size-8 shrink-0" />
 
               <span className="font-semibold"></span>
